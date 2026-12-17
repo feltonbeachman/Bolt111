@@ -7,7 +7,8 @@
 - User granted broad creative autonomy ("make the game, finish it") — free rein to edit for coherence, fun, and polish.
 - User wants authentic PS1-era constraints applied project-wide (lighting, materials, item presentation, hardware/software emulation, UI typography, output sharpness).
 - User prefers minimal, plain UI text (no verbose descriptions next to buttons; gods described in one short line each).
-- New runs now start in the city streets (not the opening nightmare dungeon); a short randomized opening letter appears immediately to kick off each run.
+- New runs start in the city streets (not the opening nightmare dungeon); a short randomized opening letter appears immediately each run.
+- User plans to export the project into Google AI Studio and continue work there; concern is preserving the PSX aesthetic across that handoff. The look is enforced in code (`psxHardware.ts`, `styleEnforcer.ts`, shaders), so guidance for the other AI focuses on preventing "modernization" (bloom, smooth shading, high-res). An instruction block covering these rules was drafted for pasting into AI Studio.
 
 ## Brand personality & voice
 
@@ -53,4 +54,5 @@
 - Whether tightened enforcer caps made loot too dim in deep dungeons — nudge back up offered.
 - Wobble strength and dithering intensity are single easy-to-tune constants; 240p internal resolution may need raising; no user reports yet.
 - Awaiting confirmation that game speed is normal after the clock fix.
+- Whether the AI Studio handoff works as intended (export completeness, aesthetic preservation) — awaiting user report.
 - Open offers: fix the two pre-existing test failures; add scenario launching via settings; build custom procedural skyboxes (awaiting a mood/scene request if wanted).
