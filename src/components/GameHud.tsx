@@ -99,8 +99,9 @@ export const GameHud: React.FC<GameHudProps> = ({
         />
       )}
 
-      {/* TOP-LEFT: Beveled Stone HP & Active Spell Box + Clear Level-Up Alert */}
+      {/* TOP-LEFT: Beveled Stone HP & Active Spell Box + Clear Level-Up Alert (hidden while a shop/dialogue modal is open so it never sits behind the buy text) */}
       <div className="absolute top-4 left-4 flex flex-col gap-2">
+        {!modalActive && (
         <button
           type="button"
           onClick={onToggleInventory}
@@ -170,6 +171,7 @@ export const GameHud: React.FC<GameHudProps> = ({
             </div>
           )}
         </button>
+        )}
 
         {/* Always-visible Active Buffs & Debuffs Strip (e.g. Repel Missiles, Haste, Poison) */}
         {hud.statuses.length > 0 && (
