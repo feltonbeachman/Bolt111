@@ -3943,7 +3943,8 @@ export class MarbleHallEngine {
     if (classOverride) this.selectedClass = classOverride;
     this.audio.unlock();
     const seedToUse = this.hasExplicitSeed ? this.world.worldSeed : createRandomSeed();
-    this.world = createWorld(seedToUse, this.selectedClass, { startInOpeningDungeon: true });
+    // Runs begin in the city streets; the randomized opening letter kicks things off
+    this.world = createWorld(seedToUse, this.selectedClass);
     this.deathRecorded = false;
     this.victoryRecorded = false;
     this.hitMarkerTimer = 0;
@@ -3978,7 +3979,7 @@ export class MarbleHallEngine {
   public regenerateDungeon(): void {
     this.audio.unlock();
     const nextSeed = createRandomSeed();
-    this.world = createWorld(nextSeed, this.selectedClass, { startInOpeningDungeon: true });
+    this.world = createWorld(nextSeed, this.selectedClass);
     this.deathRecorded = false;
     this.victoryRecorded = false;
     this.hitMarkerTimer = 0;

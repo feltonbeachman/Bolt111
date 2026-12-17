@@ -124,10 +124,15 @@ export function generateOpeningLetter(
 
   const idx = Math.floor(rng() * templates.length);
   const chosen = templates[idx];
+  // Keep the kicker letter very short: salutation + a single randomized paragraph + signoff
   return {
     id: `letter_${seed.toString(36)}_${idx}`,
     salutation: `TO ${heroName.toUpperCase()},`,
-    ...chosen,
+    sender: chosen.sender,
+    dateLine: chosen.dateLine,
+    paragraphs: [chosen.paragraphs[0]],
+    signoff: chosen.signoff,
+    postscript: chosen.postscript,
   };
 }
 
