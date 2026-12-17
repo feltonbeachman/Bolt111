@@ -50,9 +50,6 @@ export const DungeonAltarModal: React.FC<DungeonAltarModalProps> = ({
                 >
                   {god.name}
                 </h2>
-                <span className="kf-pixel text-base uppercase text-[#b8c4d4]">
-                  {god.title}
-                </span>
                 {god.forbidsSpells && (
                   <span className="kf-pixel px-2 py-0.5 text-sm uppercase bg-[#2a1519] border border-[#ef4444]/60 text-[#fca5a5]">
                     NO SPELLS

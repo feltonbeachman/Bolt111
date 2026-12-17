@@ -253,9 +253,6 @@ export const TownBuildingModal: React.FC<TownBuildingModalProps> = ({
                     >
                       {previewGod.name}
                     </span>
-                    <span className="kf-pixel text-base uppercase text-[#b8c4d4]">
-                      {previewGod.title}
-                    </span>
                   </div>
                   <div className="kf-pixel text-sm text-[#9fb0c4] mt-0.5">
                     PIETY: {previewGod.pietySourceText}
@@ -467,7 +464,7 @@ export const TownBuildingModal: React.FC<TownBuildingModalProps> = ({
                 >
                   <span>WORSHIP {god.name}</span>
                   <span className="text-[18px] text-[#c4d0e6]">
-                    {isWorshipped ? 'SWORN' : god.title}
+                    {isWorshipped ? 'SWORN' : ''}
                   </span>
                 </button>
               );

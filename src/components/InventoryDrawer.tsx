@@ -1322,9 +1322,6 @@ export const InventoryDrawer: React.FC<InventoryDrawerProps> = ({
                             >
                               {activeGod.name}
                             </span>
-                            <span className="kf-pixel text-lg uppercase text-[#cbd5e1]">
-                              {activeGod.title}
-                            </span>
                             {activeGod.forbidsSpells && (
                               <span className="kf-pixel px-2 py-0.5 text-sm uppercase bg-[#2a1519] border border-[#ef4444]/60 text-[#fca5a5]">
                                 NO SPELLS

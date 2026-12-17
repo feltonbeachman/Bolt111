@@ -4635,7 +4635,7 @@ export const GODS: Record<Exclude<GodId, 'none'>, GodSpec> = {
     category: 'MELEE',
     color: '#e66347',
     passiveText: '+2 STR per ★ & free weapon gifts.',
-    pietySourceText: 'Slaying armed foes & clearing dungeon contracts.',
+    pietySourceText: 'Slaying armed foes & clearing contracts.',
     abilities: [
       {
         id: 'okawaruHeroism',
@@ -4691,7 +4691,7 @@ export const GODS: Record<Exclude<GodId, 'none'>, GodSpec> = {
     color: '#dc2626',
     forbidsSpells: true,
     passiveText: 'No spells allowed. Bonus HP, MR & free weapons.',
-    pietySourceText: 'Slaying monsters in blood & fury (especially enemy casters).',
+    pietySourceText: 'Slaying monsters in fury (especially casters).',
     abilities: [
       {
         id: 'trogBerserk',
@@ -4746,7 +4746,7 @@ export const GODS: Record<Exclude<GodId, 'none'>, GodSpec> = {
     category: 'MELEE',
     color: '#eab308',
     passiveText: '+2 DEX, +2 EV & faster walking per ★.',
-    pietySourceText: 'Slaying foes with swift blades, polearms & agile footwork.',
+    pietySourceText: 'Slaying foes with swift blades & agile footwork.',
     abilities: [
       {
         id: 'wuJianLunge',
@@ -5131,7 +5131,7 @@ export const GODS: Record<Exclude<GodId, 'none'>, GodSpec> = {
     category: 'HYBRID',
     color: '#2dd4bf',
     passiveText: '+2 AC, +2 SH & +8 MR per ★. Storms zap nearby foes.',
-    pietySourceText: 'Loud, relentless battle against hordes & elites.',
+    pietySourceText: 'Loud battle against hordes & elites.',
     abilities: [
       {
         id: 'qazUpheaval',
