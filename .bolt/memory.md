@@ -7,6 +7,7 @@
 - User granted broad creative autonomy ("make the game, finish it") — free rein to edit for coherence, fun, and polish.
 - User wants authentic PS1-era constraints applied project-wide (lighting, materials, item presentation, hardware/software emulation, UI typography, output sharpness).
 - User prefers minimal, plain UI text (no verbose descriptions next to buttons; gods described in one short line each).
+- New runs now start in the city streets (not the opening nightmare dungeon); a short randomized opening letter appears immediately to kick off each run.
 
 ## Brand personality & voice
 
@@ -25,7 +26,8 @@
 - Shops (incl. taverns, temples) have an EXIT button in the top tab row; ESC and click-outside also close; no hint texts.
 - Dungeon bazaar vendor stands back-to-wall until the shop is opened, then turns to face the player; reverts on close/rebuild.
 - Warp transitions removed entirely: area changes are instant; warp shader and rush sound deleted. Mist tint and film grain remain.
-- Dungeon exit stairs redesigned: flashing color-cycle lights removed; dark, still portal opening set into the archway stone; flanking torches burn at steady warm ember tone in all states (open, sealed, return). Reads as "a doorway out," not a light show.
+- Dungeon exit stairs: dark, still portal opening set into the archway stone; flanking torches burn at steady warm ember tone in all states. Reads as "a doorway out," not a light show.
+- Opening letter: one short paragraph (plus salutation/signoff), Burroughs-flavored pool of eight, seeded from run's world seed + hero name so it varies per run.
 
 ## Decisions, constraints & rationale
 
@@ -37,17 +39,18 @@
 - Two pre-existing test failures (monster-balance simulation, dragon-form gear) remain; fixing not yet requested.
 - Slow-motion bug fixed: watchdog had stamped `lastFrameTime` before computing delta; reordered timestamp after delta computation.
 - No test script in this environment's copy; build (typecheck + compile) is the verification path.
-- Door entry detection widened in `simulation.ts`: ENTER prompt triggers generously (works against walls / around corners).
+- Door entry detection widened in `simulation.ts`: ENTER prompt triggers generously.
 - Skies are procedural only (gradients, sun, stars, clouds, fog bands); no hand-painted panoramic bitmaps. Custom mood skies offered on request.
 - Code-generated textures/models/dungeon layouts possible; hand-painted raster art not.
-- Burroughs-style flavor content added to rumor/street-chatter/tavern pools: Dr. Benway's clinic and junkyard cures, Nova Mob agents paying in film of people who never existed, cut-up prophets shuffling town edicts, the ugly spirit in the cistern, control agents paid in dead languages, "nothing is true and everything is permitted, but the bread still costs four copper."
-- Game is in a shippable state; last polish gate is user playtesting of exit stairs and new dialogue.
+- Burroughs-style flavor content added to rumor/street-chatter/tavern pools (Dr. Benway's clinic, Nova Mob, cut-up prophets, ugly spirit, etc.) and reused in the randomized opening letters.
+- Start-in-city change: the nightmare-dungeon intro path (which marked the letter as already read) is no longer used by normal play; it remains in code for the test suite.
+- Game is in a shippable state; polish gate is user playtesting (city start, letter, exit stairs, dialogue).
 
 ## Open questions & assumptions
 
-- Awaiting user walkthrough of new exit stairs and Burroughs dialogue (portal subtlety, dialogue repetition, flat-feeling dungeons).
+- Awaiting user walkthrough of city start + letter (length/style feedback invited), exit stairs, and Burroughs dialogue.
 - Removing the warp transition may have removed the freeze-fix pre-warm point; freeze may need a new pre-warm location.
 - Whether tightened enforcer caps made loot too dim in deep dungeons — nudge back up offered.
-- Wobble strength and dithering intensity are single easy-to-tune constants; 240p internal resolution may need raising if too chunky; no user reports yet.
+- Wobble strength and dithering intensity are single easy-to-tune constants; 240p internal resolution may need raising; no user reports yet.
 - Awaiting confirmation that game speed is normal after the clock fix.
 - Open offers: fix the two pre-existing test failures; add scenario launching via settings; build custom procedural skyboxes (awaiting a mood/scene request if wanted).
